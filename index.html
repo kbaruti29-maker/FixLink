@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find skilled local professionals or share your craft with customers across Kosovo. Meet your next helping hand on Fix Link.">
+  <meta name="theme-color" content="#173e35">
+  <title>Fix Link — Good work starts close to home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #173e35;
+      --forest-2: #244e43;
+      --ink: #202c29;
+      --muted: #687570;
+      --paper: #fbfaf6;
+      --white: #fff;
+      --line: #e7e9e2;
+      --lime: #d3ed75;
+      --coral: #f27b61;
+      --sand: #f3efe5;
+      --shadow: 0 16px 42px rgba(27, 49, 39, .09);
+      --radius: 22px;
+      font-family: "DM Sans", sans-serif;
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    body, button, input, select, textarea { font-family: "DM Sans", sans-serif; }
+    button, input, select, textarea { font-size: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3, .brand-name { font-family: "Manrope", sans-serif; }
+    h1, h2 { letter-spacing: -.055em; }
+    h2 { margin-bottom: 14px; font-size: clamp(2.15rem, 4vw, 3.55rem); line-height: 1.1; }
+    p { color: var(--muted); }
+    :focus-visible { outline: 3px solid #e8a34c; outline-offset: 3px; }
+    .wrap { width: min(1190px, calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 38px; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px; color: #638b3e; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { width: 21px; height: 2px; background: currentColor; content: ""; }
+    .lead { max-width: 610px; margin-bottom: 0; font-size: 1.06rem; }
+    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border: 1px solid transparent; border-radius: 999px; background: var(--forest); color: var(--white); font-weight: 700; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); background: var(--forest-2); box-shadow: 0 9px 22px rgba(23, 62, 53, .16); }
+    .btn.light { background: white; color: var(--forest); }
+    .btn.light:hover { background: var(--lime); }
+    .btn.outline { border-color: var(--line); background: transparent; color: var(--forest); }
+    .btn.outline:hover { border-color: var(--forest); background: white; }
+    .btn.small { min-height: 40px; padding: 9px 14px; font-size: .88rem; }
+    .icon-arrow { font-size: 1.1em; }
+
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(231,233,226,.85); background: rgba(251,250,246,.94); backdrop-filter: blur(14px); }
+    .nav-row { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--forest); text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px 13px 13px 4px; background: var(--lime); color: var(--forest); font-size: 1.25rem; font-weight: 900; transform: rotate(-4deg); }
+    .brand-name { font-size: 1.18rem; font-weight: 800; letter-spacing: -.05em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
+    .nav-links a { color: #53615b; font-size: .9rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--forest); }
+    .nav-links .page-link { display: none; }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--forest); font-size: 1.2rem; }
+    .page-link[aria-current="page"] { color: #638b3e; font-weight: 800; }
+    body[data-page="customer"] .worker-section,
+    body[data-page="customer"] .jobs-section,
+    body[data-page="customer"] .worker-card-actions [data-worker-service],
+    body[data-page="worker"] .customer-section,
+    body[data-page="worker"] .directory-section { display: none; }
+
+    .hero { overflow: hidden; padding: 64px 0 74px; background: #f3f0e7; }
+    .hero-grid { display: grid; min-height: 520px; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 45px; }
+    .hero-copy { position: relative; z-index: 1; padding-block: 35px; }
+    .hero-note { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 8px 13px; border: 1px solid #e3e3d6; border-radius: 999px; background: rgba(255,255,255,.66); color: #51654e; font-size: .82rem; font-weight: 700; }
+    .hero-note span { color: #e2855c; }
+    .hero h1 { max-width: 620px; margin-bottom: 20px; color: var(--forest); font-size: clamp(3.2rem, 6.3vw, 5.65rem); line-height: .99; }
+    .hero h1 em { color: #71904d; font-style: normal; }
+    .hero-copy > p { max-width: 520px; margin-bottom: 27px; font-size: 1.1rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: #687570; font-size: .85rem; }
+    .proof-dots { display: flex; }
+    .proof-dots span { display: grid; width: 29px; height: 29px; margin-left: -6px; place-items: center; border: 2px solid #f3f0e7; border-radius: 50%; background: #e2d3bb; color: var(--forest); font-size: .7rem; font-weight: 800; }
+    .proof-dots span:first-child { margin-left: 0; background: #dae8bd; }
+    .proof-dots span:last-child { background: #f2c9b5; }
+    .hero-visual { position: relative; min-height: 490px; }
+    .hero-photo { position: absolute; inset: 12px 30px 18px 22px; overflow: hidden; border-radius: 48% 48% 22px 22px; background: #d9e3d2; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-photo::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(20,41,33,.28)); content: ""; }
+    .hero-sticker { position: absolute; top: 15px; right: 0; display: grid; width: 100px; height: 100px; place-items: center; border: 7px solid #f3f0e7; border-radius: 50%; background: var(--lime); color: var(--forest); font-size: .68rem; font-weight: 900; line-height: 1.25; text-align: center; transform: rotate(9deg); }
+    .floating-card { position: absolute; right: -3px; bottom: 45px; display: flex; align-items: center; gap: 12px; max-width: 250px; padding: 15px 18px; border: 1px solid rgba(255,255,255,.8); border-radius: 18px; background: rgba(255,255,255,.94); box-shadow: var(--shadow); }
+    .floating-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 13px; background: #ecf4d7; color: var(--forest); font-size: 1.2rem; }
+    .floating-card strong { display: block; color: var(--forest); font-size: .85rem; }
+    .floating-card small { color: var(--muted); font-size: .73rem; }
+
+    .trust-strip { padding: 23px 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .trust-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .trust-copy { margin: 0; color: var(--forest); font-size: .9rem; font-weight: 700; }
+    .trust-points { display: flex; flex-wrap: wrap; gap: 22px; }
+    .trust-points span { display: inline-flex; align-items: center; gap: 8px; color: #66716b; font-size: .82rem; font-weight: 600; }
+    .trust-points b { color: #759749; font-size: 1.05rem; }
+
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 76px; }
+    .intro-photo { position: relative; min-height: 415px; }
+    .intro-photo img { position: absolute; inset: 0 35px 22px 0; width: calc(100% - 35px); height: calc(100% - 22px); border-radius: 24px 24px 90px 24px; object-fit: cover; }
+    .photo-caption { position: absolute; right: 0; bottom: 0; max-width: 230px; padding: 18px 20px; border-radius: 18px; background: var(--lime); color: var(--forest); font-size: .88rem; font-weight: 700; line-height: 1.45; }
+    .intro-copy h2 { max-width: 540px; }
+    .intro-copy > p { margin-bottom: 22px; }
+    .intro-benefits { display: grid; gap: 15px; margin: 26px 0 30px; }
+    .benefit { display: flex; align-items: flex-start; gap: 13px; }
+    .benefit-mark { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 50%; background: #e9f1d8; color: #598044; font-weight: 800; }
+    .benefit strong { display: block; color: var(--forest); font-size: .94rem; }
+    .benefit small { color: var(--muted); }
+
+    .services-section { background: #f2f1e9; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { position: relative; min-height: 240px; overflow: hidden; border-radius: 20px; background: #d9e1d3; text-decoration: none; isolation: isolate; }
+    .service-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .service-card:hover img { transform: scale(1.05); }
+    .service-card::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(16,39,31,.82), rgba(16,39,31,.06) 80%); content: ""; }
+    .service-card-content { position: absolute; right: 20px; bottom: 18px; left: 20px; display: flex; align-items: end; justify-content: space-between; gap: 12px; color: white; }
+    .service-card h3 { margin: 0 0 4px; font-size: 1.14rem; }
+    .service-card p { margin: 0; color: rgba(255,255,255,.79); font-size: .8rem; }
+    .service-arrow { display: grid; width: 37px; height: 37px; flex: 0 0 37px; place-items: center; border-radius: 50%; background: var(--lime); color: var(--forest); transition: transform .2s; }
+    .service-card:hover .service-arrow { transform: rotate(45deg); }
+    .service-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 23px; }
+    .service-chip { padding: 9px 14px; border: 1px solid #dfe1d7; border-radius: 999px; background: rgba(255,255,255,.7); color: #52635a; font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+    .service-chip:hover { background: var(--forest); color: white; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .step-card { position: relative; min-height: 220px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: white; }
+    .step-card:nth-child(2) { background: #f0f3e7; }
+    .step-number { display: grid; width: 44px; height: 44px; margin-bottom: 24px; place-items: center; border-radius: 15px; background: var(--lime); color: var(--forest); font-weight: 800; }
+    .step-card h3 { margin-bottom: 8px; color: var(--forest); font-size: 1.15rem; }
+    .step-card p { margin: 0; font-size: .92rem; }
+    .audience-box { margin-top: 35px; padding: 27px; border-radius: 22px; background: var(--forest); color: white; }
+    .audience-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .audience-tab { padding: 9px 15px; border: 1px solid rgba(255,255,255,.23); border-radius: 999px; background: transparent; color: #e1e9df; font-weight: 700; }
+    .audience-tab[aria-selected="true"] { border-color: var(--lime); background: var(--lime); color: var(--forest); }
+    .audience-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; }
+    .audience-panel h3 { margin-bottom: 6px; color: white; font-size: 1.2rem; }
+    .audience-panel p { margin: 0; color: #c5d1c9; }
+
+    .customer-section { background: #fbfaf6; }
+    .customer-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 54px; }
+    .customer-aside { position: sticky; top: 108px; }
+    .customer-aside img { width: 100%; height: 270px; margin-top: 25px; border-radius: 22px; object-fit: cover; }
+    .form-card { padding: clamp(23px, 4vw, 35px); border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 10px 28px rgba(27,49,39,.045); }
+    .form-card h3 { margin-bottom: 5px; color: var(--forest); font-size: 1.3rem; }
+    .form-intro { margin-bottom: 23px; font-size: .9rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; margin-bottom: 15px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #34443d; font-size: .84rem; font-weight: 700; }
+    .field input, .field select, .field textarea, .filter-control { width: 100%; min-height: 47px; padding: 11px 13px; border: 1px solid #dfe4dc; border-radius: 11px; background: #fdfdfb; color: var(--ink); }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #9aa39c; }
+    .form-disclaimer { margin: 13px 0 0; font-size: .77rem; }
+    .form-success { display: none; margin-top: 15px; padding: 12px 14px; border-radius: 11px; background: #eef5df; color: #315a3b; font-size: .9rem; font-weight: 650; }
+    .form-success.visible { display: block; }
+    .demo-note { display: inline-flex; align-items: center; gap: 6px; margin-top: 13px; padding: 6px 9px; border-radius: 8px; background: #f5f2e9; color: #74694d; font-size: .72rem; font-weight: 650; }
+
+    .worker-section { background: #e9efe1; }
+    .worker-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+    .worker-photo { position: relative; min-height: 430px; }
+    .worker-photo img { width: 100%; height: 430px; border-radius: 25px 100px 25px 25px; object-fit: cover; }
+    .worker-photo-badge { position: absolute; right: -18px; bottom: 24px; max-width: 205px; padding: 16px 19px; border-radius: 17px; background: white; box-shadow: var(--shadow); color: var(--forest); font-size: .84rem; font-weight: 700; }
+    .worker-form-wrap { padding: 30px; border-radius: 24px; background: rgba(255,255,255,.82); }
+    .worker-form-wrap .form-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+
+    .directory-section { overflow: hidden; }
+    .directory-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 25px; }
+    .filter-row { display: flex; flex: 1; flex-wrap: wrap; gap: 10px; }
+    .search-control { position: relative; flex: 1 1 220px; }
+    .search-control input { padding-left: 39px; }
+    .search-control span { position: absolute; top: 11px; left: 13px; color: #768178; }
+    .filter-control { min-width: 150px; width: auto; }
+    .results-count { margin: 0; color: var(--muted); font-size: .83rem; }
+    .worker-grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .worker-card { overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: white; transition: transform .2s, box-shadow .2s; }
+    .worker-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .worker-card-photo { position: relative; height: 205px; background: #e4e9dc; }
+    .worker-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .sample-tag { position: absolute; top: 13px; left: 13px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: rgba(255,255,255,.92); color: #58664f; font-size: .67rem; font-weight: 750; }
+    .worker-card-body { padding: 18px; }
+    .worker-card-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .worker-card h3 { margin: 0 0 3px; color: var(--forest); font-size: 1.05rem; }
+    .worker-trade { margin: 0; color: #648247; font-size: .83rem; font-weight: 700; }
+    .worker-city { margin: 12px 0 8px; color: #6d7871; font-size: .8rem; }
+    .worker-bio { min-height: 43px; margin-bottom: 16px; font-size: .83rem; line-height: 1.5; }
+    .worker-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty-state { grid-column: 1 / -1; padding: 35px; border: 1px dashed #cbd4c8; border-radius: 18px; color: var(--muted); text-align: center; }
+
+    .jobs-section { background: #f2f1e9; }
+    .jobs-layout { display: grid; grid-template-columns: .7fr 1.3fr; align-items: start; gap: 38px; }
+    .jobs-photo { height: 250px; margin-top: 24px; border-radius: 23px; object-fit: cover; }
+    .job-list { display: grid; gap: 13px; }
+    .job-card { padding: 20px 21px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .job-card-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .job-card h3 { margin: 0 0 5px; color: var(--forest); font-size: 1.04rem; }
+    .job-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 11px; color: #738078; font-size: .78rem; }
+    .job-card p { margin-bottom: 14px; font-size: .88rem; }
+    .job-card .sample-tag { position: static; display: inline-block; border-color: #e9eadf; background: #f7f6ef; }
+    .job-card .btn { min-height: 37px; padding: 8px 13px; font-size: .81rem; }
+    .job-filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
+    .job-filters .filter-control { flex: 1; min-width: 135px; background: white; }
+
+    .stories-section { overflow: hidden; background: var(--forest); color: white; }
+    .stories-section .eyebrow { color: var(--lime); }
+    .stories-section h2 { color: white; }
+    .stories-section .section-heading > p { color: #c1d0c7; }
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .story-card { min-height: 220px; padding: 25px; border: 1px solid rgba(255,255,255,.15); border-radius: 19px; background: rgba(255,255,255,.07); }
+    .story-mark { margin-bottom: 12px; color: var(--lime); font-size: 1.6rem; }
+    .story-card blockquote { margin: 0 0 21px; color: #f4f3e9; font-family: "Manrope", sans-serif; font-size: 1.03rem; font-weight: 600; line-height: 1.48; }
+    .story-card p { margin: 0; color: #b8c9bf; font-size: .79rem; }
+    .story-disclaimer { margin: 20px 0 0; color: #b8c9bf; font-size: .76rem; }
+
+    .message-section { background: #fbfaf6; }
+    .message-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 34px; }
+    .notice-panel { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: white; }
+    .notice-panel h3, .chat-panel h3 { margin-bottom: 15px; color: var(--forest); font-size: 1.1rem; }
+    .notification-list { display: grid; gap: 10px; }
+    .notification { display: flex; gap: 11px; padding: 12px; border-radius: 12px; background: #f5f6ef; }
+    .notification-dot { width: 8px; height: 8px; flex: 0 0 8px; margin-top: 6px; border-radius: 50%; background: #a7c465; }
+    .notification p { margin: 0; color: #58645e; font-size: .82rem; }
+    .notification small { display: block; margin-top: 3px; color: #89928b; font-size: .69rem; }
+    .chat-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: white; }
+    .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 19px 21px; border-bottom: 1px solid var(--line); }
+    .chat-head h3 { margin: 0; }
+    .chat-demo { color: #8a928b; font-size: .7rem; }
+    .conversation-list { display: flex; overflow-x: auto; gap: 8px; padding: 12px 17px 0; }
+    .conversation-button { white-space: nowrap; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: #66716b; font-size: .77rem; }
+    .conversation-button.active { border-color: var(--forest); background: var(--forest); color: white; }
+    .chat-messages { display: flex; min-height: 205px; max-height: 280px; flex-direction: column; gap: 10px; overflow-y: auto; padding: 18px; background: #fbfcf8; }
+    .chat-bubble { max-width: 82%; padding: 10px 13px; border-radius: 14px 14px 14px 4px; background: #eef1e8; color: #47574d; font-size: .82rem; }
+    .chat-bubble.mine { align-self: end; border-radius: 14px 14px 4px 14px; background: #d8e9ae; color: #314335; }
+    .chat-compose { display: flex; gap: 9px; padding: 13px; border-top: 1px solid var(--line); }
+    .chat-compose input { min-width: 0; flex: 1; padding: 11px 13px; border: 1px solid #dfe4dc; border-radius: 999px; }
+    .chat-compose .btn { min-height: 42px; padding: 8px 15px; }
+
+    .final-cta { padding: 74px 0; background: #d5ec83; }
+    .cta-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .cta-box h2 { max-width: 620px; margin: 0; color: var(--forest); font-size: clamp(2.2rem, 4vw, 3.5rem); }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer { padding: 55px 0 24px; background: #15362f; color: white; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 34px; padding-bottom: 35px; }
+    .footer .brand { color: white; }
+    .footer-about { max-width: 270px; margin-top: 15px; color: #b5c5bb; font-size: .86rem; }
+    .footer h3 { margin-bottom: 13px; color: #f5f5ec; font-size: .9rem; }
+    .footer-links { display: grid; gap: 9px; }
+    .footer-links a { color: #b5c5bb; font-size: .82rem; text-decoration: none; }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); color: #a7b9ae; font-size: .76rem; }
+    .footer-bottom p { margin: 0; color: inherit; }
+    .toast { position: fixed; z-index: 50; right: 22px; bottom: 22px; max-width: min(390px, calc(100vw - 36px)); padding: 14px 18px; border: 1px solid rgba(255,255,255,.24); border-radius: 14px; background: var(--forest); box-shadow: var(--shadow); color: white; font-size: .9rem; opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .2s, transform .2s; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .no-script { padding: 10px; background: #fff1d2; text-align: center; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .83rem; }
+      .nav-actions .btn { padding: 10px 13px; font-size: .83rem; }
+      .hero-grid { gap: 20px; }
+      .hero-visual { min-height: 430px; }
+      .intro-grid, .worker-grid { gap: 40px; }
+      .customer-grid { gap: 30px; }
+      .worker-grid-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-actions { display: none; }
+      .nav-links { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; padding: 14px 22px 20px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 12px 20px rgba(27,49,39,.07); }
+      .nav-links.open { display: grid; }
+      .nav-links a { padding: 9px 4px; font-size: .95rem; }
+      .nav-links .page-link { display: block; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 580px); }
+      .section { padding: 73px 0; }
+      .nav-row { min-height: 68px; }
+      .hero { padding: 44px 0 50px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 9px; }
+      .hero-copy { padding: 10px 0 0; }
+      .hero h1 { max-width: 570px; font-size: clamp(3rem, 12vw, 4.5rem); }
+      .hero-visual { min-height: min(440px, 104vw); }
+      .hero-photo { inset: 15px 26px 15px 10px; }
+      .hero-sticker { width: 82px; height: 82px; }
+      .floating-card { right: 0; bottom: 30px; }
+      .trust-row { align-items: flex-start; }
+      .trust-points { gap: 10px 17px; }
+      .intro-grid, .customer-grid, .worker-grid, .jobs-layout, .message-layout { grid-template-columns: 1fr; gap: 30px; }
+      .intro-photo { min-height: 350px; }
+      .intro-photo img { inset: 0 25px 20px 0; width: calc(100% - 25px); height: calc(100% - 20px); }
+      .service-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .service-card { min-height: 205px; }
+      .service-card-content { right: 13px; bottom: 13px; left: 13px; }
+      .service-card h3 { font-size: 1rem; }
+      .service-card p { font-size: .72rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: 0; padding: 23px; }
+      .step-number { margin-bottom: 15px; }
+      .audience-panel { grid-template-columns: 1fr; }
+      .customer-aside { position: static; }
+      .customer-aside img { height: 230px; }
+      .worker-photo { min-height: 310px; }
+      .worker-photo img { height: 310px; }
+      .worker-photo-badge { right: -5px; }
+      .worker-form-wrap { padding: 23px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-card { min-height: 0; }
+      .story-card blockquote { margin-bottom: 13px; }
+      .cta-box { align-items: flex-start; flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 30px); }
+      .brand-name { font-size: 1.05rem; }
+      .brand-mark { width: 35px; height: 35px; }
+      .hero h1 { font-size: clamp(2.85rem, 14vw, 4rem); }
+      .hero-copy > p { font-size: 1rem; }
+      .hero-ctas { align-items: stretch; flex-direction: column; }
+      .hero-ctas .btn { width: 100%; }
+      .hero-visual { min-height: 350px; }
+      .hero-proof { align-items: flex-start; font-size: .78rem; }
+      .trust-points { display: grid; grid-template-columns: 1fr 1fr; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .service-card { min-height: 175px; }
+      .service-arrow { width: 31px; height: 31px; flex-basis: 31px; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .field.full { grid-column: auto; }
+      .filter-control { min-width: 0; flex: 1 1 135px; }
+      .worker-grid-cards { grid-template-columns: 1fr; }
+      .worker-card-photo { height: 220px; }
+      .directory-controls { align-items: stretch; }
+      .filter-row { display: grid; grid-template-columns: 1fr 1fr; }
+      .search-control { grid-column: 1 / -1; }
+      .job-card-top { flex-direction: column; }
+      .footer-grid { gap: 25px 16px; }
+      .audience-box { padding: 21px; }
+      .chat-compose { padding: 10px; }
+      .chat-compose .btn { padding: 8px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <noscript><p class="no-script">Fix Link's search, forms and demo messaging need JavaScript enabled.</p></noscript>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="Fix Link home"><span class="brand-mark" aria-hidden="true">F</span><span class="brand-name">fix link</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#how-it-works">How it works</a><a id="navWorkers" href="#workers">Find workers</a><a id="navJobs" href="#jobs">Job requests</a><a id="navAbout" href="#about">About</a><a class="page-link" id="customerPageLink" href="?page=customer">For customers</a><a class="page-link" id="workerPageLink" href="?page=worker">For workers</a>
+      </nav>
+      <div class="nav-actions"><a class="btn outline small" id="headerSwitchLink" href="?page=worker">For workers</a><a class="btn small" id="headerActionLink" href="#workers">Find a worker <span class="icon-arrow" aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-note"><span aria-hidden="true">✳</span> <span id="heroNoteText">A little help goes a long way</span></div>
+          <h1 id="heroTitle">Good work starts <em>close to home.</em></h1>
+          <p id="heroDescription">Meet the skilled people who make everyday life easier. Find a trusted helping hand, or bring your own talents to Kosovo’s local community.</p>
+          <div class="hero-ctas"><a class="btn" id="heroPrimaryLink" href="#workers">Find a worker <span aria-hidden="true">↗</span></a><a class="btn outline" id="heroSecondaryLink" href="?page=worker">Join as a worker</a></div>
+          <div class="hero-proof"><div class="proof-dots" aria-hidden="true"><span>F</span><span>+</span><span>✳</span></div><span>Made for neighbors, customers &amp; local pros across Kosovo</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Local professional at work">
+          <div class="hero-photo"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Electrician carefully working on a home repair" fetchpriority="high"></div>
+          <div class="hero-sticker">LOCAL<br>SKILLS<br>✳ GOOD PEOPLE</div>
+          <div class="floating-card"><span class="floating-icon" aria-hidden="true">⌁</span><span><strong>Right here in your city</strong><small>Local people. Real skills.</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="wrap trust-row"><p class="trust-copy">A better way to find your next helping hand.</p><div class="trust-points"><span><b>✓</b> Clear profiles</span><span><b>✓</b> Your city, your people</span><span><b>✓</b> No platform promises</span></div></div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap intro-grid reveal">
+        <div class="intro-photo"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=950&amp;q=82" alt="Home professional bringing care and skill to a kitchen project" loading="lazy"><div class="photo-caption">Small jobs. Big relief.<br>More good things, together.</div></div>
+        <div class="intro-copy"><span class="eyebrow">The Fix Link feeling</span><h2>Local know-how makes all the difference.</h2><p>Finding the right person shouldn’t be the hardest part of getting a job done. Fix Link brings customers and independent workers together in one friendly, easy-to-use place.</p>
+          <div class="intro-benefits"><div class="benefit"><span class="benefit-mark">✓</span><span><strong>People first, always</strong><small>Discover a person’s craft, experience and neighborhood.</small></span></div><div class="benefit"><span class="benefit-mark">✓</span><span><strong>Made for everyday jobs</strong><small>From a dripping tap to a fresh coat of paint, start here.</small></span></div><div class="benefit"><span class="benefit-mark">✓</span><span><strong>A shared space to connect</strong><small>Post a request or find work that fits your skills.</small></span></div></div>
+          <a class="btn" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="wrap">
+        <div class="section-heading center reveal"><span class="eyebrow">A good place to start</span><h2>What can we help you take care of?</h2><p class="lead">Browse familiar services, find your kind of work, or discover a new local skill.</p></div>
+        <div class="service-grid">
+          <a class="service-card" href="#workers" data-service="Plumbing"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&amp;fit=crop&amp;w=700&amp;q=78" alt="Plumber fitting a pipe beneath a sink" loading="lazy"><div class="service-card-content"><div><h3>Plumbing</h3><p>Keep things flowing</p></div><span class="service-arrow">↗</span></div></a>
+          <a class="service-card" href="#workers" data-service="Electrical"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&amp;fit=crop&amp;w=700&amp;q=78" alt="Electrician inspecting a wall outlet" loading="lazy"><div class="service-card-content"><div><h3>Electrical</h3><p>Bright ideas, safely done</p></div><span class="service-arrow">↗</span></div></a>
+          <a class="service-card" href="#workers" data-service="Cleaning"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;w=700&amp;q=78" alt="Cleaning professional preparing supplies" loading="lazy"><div class="service-card-content"><div><h3>Cleaning</h3><p>A fresh start at home</p></div><span class="service-arrow">↗</span></div></a>
+          <a class="service-card" href="#workers" data-service="Construction"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=700&amp;q=78" alt="Construction professional working on a building project" loading="lazy"><div class="service-card-content"><div><h3>Construction</h3><p>Build something better</p></div><span class="service-arrow">↗</span></div></a>
+          <a class="service-card" href="#workers" data-service="Painting"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&amp;fit=crop&amp;w=700&amp;q=78" alt="Painter applying a fresh coat of color to a wall" loading="lazy"><div class="service-card-content"><div><h3>Painting</h3><p>Make room for color</p></div><span class="service-arrow">↗</span></div></a>
+          <a class="service-card" href="#workers" data-service="Car repair"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=700&amp;q=78" alt="Mechanic checking a car in a repair workshop" loading="lazy"><div class="service-card-content"><div><h3>Car repair</h3><p>Back on the road</p></div><span class="service-arrow">↗</span></div></a>
+        </div>
+        <div class="service-more" aria-label="More service categories"><a class="service-chip" href="#workers" data-service="Tutoring">Tutoring</a><a class="service-chip" href="#workers" data-service="Beauty">Beauty services</a><a class="service-chip" href="#workers" data-service="Other">Home &amp; garden</a><a class="service-chip" href="#jobs">Something else? Post a job →</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading center reveal"><span class="eyebrow">A simple way to get started</span><h2>From “I need a hand” to “I know a person.”</h2><p class="lead">Less searching around. More getting things done with people in your community.</p></div>
+        <div class="steps-grid">
+          <article class="step-card reveal"><span class="step-number">01</span><h3>Say what you need</h3><p>Search local profiles or share a few details about the job you have in mind.</p></article>
+          <article class="step-card reveal"><span class="step-number">02</span><h3>Find your fit</h3><p>Compare skills and experience, then reach out directly through the demo inbox.</p></article>
+          <article class="step-card reveal"><span class="step-number">03</span><h3>Make a connection</h3><p>Talk through the details and agree on next steps together, on your terms.</p></article>
+        </div>
+        <div class="audience-box reveal">
+          <div class="audience-tabs" role="tablist" aria-label="Choose your Fix Link experience"><button class="audience-tab" id="customerTab" role="tab" aria-selected="true" aria-controls="audiencePanel" data-audience="customer">I need a hand</button><button class="audience-tab" id="workerTab" role="tab" aria-selected="false" aria-controls="audiencePanel" data-audience="worker">I have a skill</button></div>
+          <div class="audience-panel" id="audiencePanel" role="tabpanel" aria-labelledby="customerTab"><div><h3 id="audienceTitle">Your next helpful person is closer than you think.</h3><p id="audienceDescription">Search profiles by service and city, or post a request and tell local professionals what you need.</p></div><a class="btn light" id="audienceLink" href="#workers">Explore local workers ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section customer-section" id="request">
+      <div class="wrap customer-grid">
+        <div class="customer-aside reveal"><span class="eyebrow">For customers</span><h2>One clear request. A whole lot less hassle.</h2><p>Describe the job, pick your city, and make it easier for the right local worker to find you.</p><img src="https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Skilled home repair professional working with tools" loading="lazy"></div>
+        <form class="form-card reveal" id="jobForm">
+          <h3>Tell us what needs doing</h3><p class="form-intro">A few details help workers understand your request.</p>
+          <div class="form-grid">
+            <div class="field"><label for="jobTitle">What do you need help with? *</label><input id="jobTitle" name="title" required maxlength="70" placeholder="e.g. Fix a leaking kitchen tap"></div>
+            <div class="field"><label for="jobService">Service *</label><select id="jobService" name="service" required><option value="">Choose a service</option><option>Plumbing</option><option>Electrical</option><option>Cleaning</option><option>Construction</option><option>Painting</option><option>Car repair</option><option>Tutoring</option><option>Beauty</option><option>Other</option></select></div>
+            <div class="field"><label for="jobCity">City *</label><select id="jobCity" name="city" required><option value="">Choose your city</option><option>Prishtina</option><option>Prizren</option><option>Peja</option><option>Gjakova</option><option>Mitrovica</option><option>Gjilan</option><option>Ferizaj</option><option>Other</option></select></div>
+            <div class="field"><label for="jobTiming">When do you need help?</label><select id="jobTiming" name="timing"><option value="">Select timing</option><option>As soon as possible</option><option>This week</option><option>Flexible</option></select></div>
+            <div class="field full"><label for="jobDescription">A little more about the job *</label><textarea id="jobDescription" name="description" required minlength="12" maxlength="500" placeholder="Share what's happening, any useful details, and what you'd like done."></textarea></div>
+            <div class="field full"><label for="customerName">Your first name *</label><input id="customerName" name="name" required maxlength="50" autocomplete="given-name" placeholder="Your name"></div>
+          </div>
+          <button class="btn" type="submit">Post demo request <span aria-hidden="true">↗</span></button>
+          <p class="form-disclaimer">Demo only: this request is saved in this browser and is not shared with real workers.</p><div class="form-success" id="jobSuccess" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section worker-section" id="join">
+      <div class="wrap worker-grid">
+        <div class="worker-photo reveal"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1000&amp;q=82" alt="Construction professional preparing materials at a work site" loading="lazy"><div class="worker-photo-badge">Your craft deserves to be seen. Start with a simple profile.</div></div>
+        <div class="worker-form-wrap reveal">
+          <span class="eyebrow">For local professionals</span><h2>Good at what you do? Let's make it easier to find you.</h2><p>Tell your story, show what you do, and explore customer requests around Kosovo.</p>
+          <form class="form-card" id="workerForm">
+            <h3>Create your demo profile</h3><p class="form-intro">Introduce yourself and the work you love doing.</p>
+            <div class="form-grid">
+              <div class="field"><label for="workerName">Your name *</label><input id="workerName" name="name" required maxlength="60" autocomplete="name" placeholder="Your name"></div>
+              <div class="field"><label for="workerService">Your main service *</label><select id="workerService" name="service" required><option value="">Choose a service</option><option>Plumbing</option><option>Electrical</option><option>Cleaning</option><option>Construction</option><option>Painting</option><option>Car repair</option><option>Tutoring</option><option>Beauty</option><option>Other</option></select></div>
+              <div class="field"><label for="workerCity">Your city *</label><select id="workerCity" name="city" required><option value="">Choose your city</option><option>Prishtina</option><option>Prizren</option><option>Peja</option><option>Gjakova</option><option>Mitrovica</option><option>Gjilan</option><option>Ferizaj</option><option>Other</option></select></div>
+              <div class="field"><label for="workerExperience">Experience *</label><select id="workerExperience" name="experience" required><option value="">Select experience</option><option>Just starting out</option><option>1–3 years</option><option>4–7 years</option><option>8+ years</option></select></div>
+              <div class="field full"><label for="workerDescription">What should customers know about your work? *</label><textarea id="workerDescription" name="description" required minlength="15" maxlength="400" placeholder="Share your skills, the jobs you take on, and how you like to work."></textarea></div>
+            </div>
+            <button class="btn" type="submit">Create demo profile <span aria-hidden="true">↗</span></button>
+            <p class="form-disclaimer">Demo only: your profile is stored in this browser; no application is sent to a real service.</p><div class="form-success" id="workerSuccess" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section directory-section" id="workers">
+      <div class="wrap">
+        <div class="section-heading reveal"><span class="eyebrow">Meet local talent</span><h2>Good people. Really good at what they do.</h2><p class="lead">Browse sample profiles to see the kind of local pros you can discover on Fix Link.</p></div>
+        <div class="directory-controls">
+          <div class="filter-row">
+            <label class="search-control"><span aria-hidden="true">⌕</span><input class="filter-control" id="workerSearch" type="search" aria-label="Search workers by name or skill" placeholder="Search a skill or a name"></label>
+            <select class="filter-control" id="workerServiceFilter" aria-label="Filter workers by service"><option value="">All services</option><option>Plumbing</option><option>Electrical</option><option>Cleaning</option><option>Construction</option><option>Painting</option><option>Car repair</option><option>Tutoring</option><option>Beauty</option><option>Other</option></select>
+            <select class="filter-control" id="workerCityFilter" aria-label="Filter workers by city"><option value="">All cities</option><option>Prishtina</option><option>Prizren</option><option>Peja</option><option>Gjakova</option><option>Mitrovica</option><option>Gjilan</option><option>Ferizaj</option><option>Other</option></select>
+          </div>
+          <p class="results-count" id="workerResults" aria-live="polite"></p>
+        </div>
+        <div class="worker-grid-cards" id="workerCards" aria-live="polite"></div>
+        <p class="demo-note">✳ Sample profiles for demonstration only. No ratings or verified claims are shown.</p>
+      </div>
+    </section>
+
+    <section class="section jobs-section" id="jobs">
+      <div class="wrap jobs-layout">
+        <div class="reveal"><span class="eyebrow">For workers</span><h2>Find a job that fits your skills.</h2><p>Explore sample requests from around Kosovo. Interested? Start a conversation in the local demo inbox.</p><img class="jobs-photo" src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&amp;fit=crop&amp;w=850&amp;q=80" alt="Tools ready for a home improvement job" loading="lazy"><span class="demo-note">Demo requests · visible in this browser only</span></div>
+        <div class="reveal">
+          <div class="job-filters"><select class="filter-control" id="jobServiceFilter" aria-label="Filter job requests by service"><option value="">All services</option><option>Plumbing</option><option>Electrical</option><option>Cleaning</option><option>Construction</option><option>Painting</option><option>Car repair</option><option>Tutoring</option><option>Beauty</option><option>Other</option></select><select class="filter-control" id="jobCityFilter" aria-label="Filter job requests by city"><option value="">All cities</option><option>Prishtina</option><option>Prizren</option><option>Peja</option><option>Gjakova</option><option>Mitrovica</option><option>Gjilan</option><option>Ferizaj</option><option>Other</option></select></div>
+          <p class="results-count" id="jobResults" aria-live="polite"></p><div class="job-list" id="jobCards" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stories-section" id="stories">
+      <div class="wrap">
+        <div class="section-heading reveal"><span class="eyebrow">The good starts here</span><h2>Every connection starts with a conversation.</h2><p>Picture the possibilities: a small home fix, a new customer, a skill shared in your neighborhood.</p></div>
+        <div class="story-grid">
+          <article class="story-card reveal"><div class="story-mark" aria-hidden="true">“</div><blockquote>One post, a few details, and I know exactly what to ask when I reach out.</blockquote><p>Customer story concept · Illustrative demo content</p></article>
+          <article class="story-card reveal"><div class="story-mark" aria-hidden="true">✳</div><blockquote>I’ve put years into my craft. A clear profile gives people a way to see that.</blockquote><p>Worker story concept · Illustrative demo content</p></article>
+          <article class="story-card reveal"><div class="story-mark" aria-hidden="true">“</div><blockquote>Local skills are everywhere. The best part is finding the right one close by.</blockquote><p>Community story concept · Illustrative demo content</p></article>
+        </div>
+        <p class="story-disclaimer">Illustrative story concepts only. These are not real testimonials or reviews.</p>
+      </div>
+    </section>
+
+    <section class="section message-section" id="messages">
+      <div class="wrap">
+        <div class="section-heading reveal"><span class="eyebrow">Stay in the loop</span><h2>Conversations, right where you left them.</h2><p class="lead">A small preview of how Fix Link keeps requests and conversations together.</p></div>
+        <div class="message-layout">
+          <aside class="notice-panel reveal" aria-labelledby="notificationsHeading"><h3 id="notificationsHeading">Notifications <span class="chat-demo">DEMO</span></h3><div class="notification-list" id="notificationList" aria-live="polite"></div></aside>
+          <section class="chat-panel reveal" aria-labelledby="chatHeading">
+            <div class="chat-head"><h3 id="chatHeading">Your demo inbox</h3><span class="chat-demo">Local preview · not sent</span></div>
+            <div class="conversation-list" id="conversationList" aria-label="Demo conversations"></div>
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Conversation messages"></div>
+            <form class="chat-compose" id="chatForm"><label for="chatInput" class="visually-hidden">Write a demo message</label><input id="chatInput" maxlength="300" required placeholder="Write a message…"><button class="btn" type="submit">Send</button></form>
+          </section>
+        </div>
+        <p class="demo-note">Messages and notifications are saved in this browser only. They are not delivered to real users.</p>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap cta-box"><h2 id="finalCtaTitle">Whatever you need. Whoever you are. There’s a place for you here.</h2><div class="cta-actions"><a class="btn" id="finalPrimaryLink" href="#request">Post a job request ↗</a><a class="btn outline" id="finalSecondaryLink" href="?page=worker">Share your skills</a></div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">F</span><span class="brand-name">fix link</span></a><p class="footer-about">Bringing Kosovo’s customers and skilled local workers a little closer, one connection at a time.</p></div>
+        <div><h3>Explore</h3><div class="footer-links"><a href="#services">Services</a><a href="#workers">Find workers</a><a href="#jobs">Job requests</a><a href="#how-it-works">How it works</a></div></div>
+        <div><h3>Get involved</h3><div class="footer-links"><a href="?page=customer#request">Customer page · post a job</a><a href="?page=worker#join">Worker page · share your skills</a><a href="#messages">Demo inbox</a><a href="#about">About Fix Link</a></div></div>
+        <div><h3>Contact &amp; info</h3><div class="footer-links"><a href="mailto:hello@fixlink.example">hello@fixlink.example · demo</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#home">Social links · coming soon</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="year"></span> Fix Link. A local-first demo concept.</p><p id="privacy">Demo interactions stay in your browser. No backend or account system is connected. <span id="terms"></span></p></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+  <script>
+    (() => {
+      "use strict";
+      const page = new URLSearchParams(window.location.search).get("page");
+      const currentPage = page === "customer" || page === "worker" ? page : "home";
+      const STORAGE_KEY = "fixlink-demo-v1";
+      const photos = {
+        plumber: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=78",
+        electrician: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=78",
+        cleaner: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=78",
+        builder: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=78",
+        painter: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=78",
+        mechanic: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=78",
+        teacher: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=700&q=78",
+        beauty: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=78"
+      };
+      const initialWorkers = [
+        { id: "w1", name: "Arben Krasniqi", service: "Plumbing", city: "Prishtina", experience: "8+ years", description: "Everyday plumbing repairs, fitting taps and finding practical fixes for home leaks.", photo: photos.plumber },
+        { id: "w2", name: "Lira Berisha", service: "Electrical", city: "Prizren", experience: "4–7 years", description: "Home electrical repairs, lighting and careful troubleshooting for small projects.", photo: photos.electrician },
+        { id: "w3", name: "Driton Gashi", service: "Construction", city: "Peja", experience: "8+ years", description: "Reliable help with renovations, small building jobs and finishing work.", photo: photos.builder },
+        { id: "w4", name: "Elira Shala", service: "Cleaning", city: "Gjakova", experience: "4–7 years", description: "A thoughtful, detail-first approach to regular and one-time home cleaning.", photo: photos.cleaner },
+        { id: "w5", name: "Blerim Hoxha", service: "Painting", city: "Mitrovica", experience: "4–7 years", description: "Interior painting, tidy preparation and helping rooms feel fresh again.", photo: photos.painter },
+        { id: "w6", name: "Mira Jashari", service: "Tutoring", city: "Gjilan", experience: "1–3 years", description: "Friendly one-to-one learning support for school-age students.", photo: photos.teacher },
+        { id: "w7", name: "Valon Rexhepi", service: "Car repair", city: "Ferizaj", experience: "8+ years", description: "Basic servicing and practical diagnostics for everyday car troubles.", photo: photos.mechanic },
+        { id: "w8", name: "Arta Mustafa", service: "Beauty", city: "Prishtina", experience: "4–7 years", description: "Personal beauty services with a warm, careful and individual approach.", photo: photos.beauty }
+      ];
+      const initialJobs = [
+        { id: "j1", title: "A kitchen tap that won't stop dripping", service: "Plumbing", city: "Prishtina", description: "The kitchen faucet has a steady drip and may need a new washer or a closer look.", timing: "This week", name: "Demo customer" },
+        { id: "j2", title: "Help repainting a small bedroom", service: "Painting", city: "Prizren", description: "Looking for someone to prep and repaint one bedroom in a light neutral color.", timing: "Flexible", name: "Demo customer" },
+        { id: "j3", title: "A few outlets need checking", service: "Electrical", city: "Peja", description: "Two wall outlets have stopped working. Hoping for a safe inspection and repair.", timing: "As soon as possible", name: "Demo customer" },
+        { id: "j4", title: "Weekly home cleaning", service: "Cleaning", city: "Gjakova", description: "Looking for regular help keeping a two-bedroom home neat and comfortable.", timing: "This week", name: "Demo customer" }
+      ];
+      const initialState = {
+        workers: initialWorkers,
+        jobs: initialJobs,
+        notifications: [
+          { text: "Welcome to Fix Link. This is a local demo inbox.", time: "Demo notification" },
+          { text: "Browse sample profiles or post a request to try the interactions.", time: "Demo notification" }
+        ],
+        conversations: {
+          "Fix Link guide": [{ text: "Welcome! Pick a demo conversation or contact a sample worker to get started.", mine: false }]
+        },
+        activeConversation: "Fix Link guide"
+      };
+      let state = loadState();
+      let toastTimer;
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return structuredClone(initialState);
+          const parsed = JSON.parse(saved);
+          return {
+            workers: Array.isArray(parsed.workers) ? parsed.workers : initialWorkers,
+            jobs: Array.isArray(parsed.jobs) ? parsed.jobs : initialJobs,
+            notifications: Array.isArray(parsed.notifications) ? parsed.notifications : initialState.notifications,
+            conversations: parsed.conversations && typeof parsed.conversations === "object" ? parsed.conversations : structuredClone(initialState.conversations),
+            activeConversation: typeof parsed.activeConversation === "string" ? parsed.activeConversation : "Fix Link guide"
+          };
+        } catch (error) {
+          console.error("Could not load Fix Link demo data from local storage.", error);
+          return structuredClone(initialState);
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.error("Could not save Fix Link demo data to local storage.", error);
+          showToast("Your browser couldn't save this demo update. Check local storage settings.");
+        }
+      }
+      function showToast(message) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 3500);
+      }
+      function configurePage() {
+        const customer = currentPage === "customer";
+        const worker = currentPage === "worker";
+        document.body.dataset.page = currentPage;
+        if (customer) {
+          document.title = "For Customers — Fix Link";
+          $("#heroNoteText").textContent = "A helping hand, closer to home";
+          $("#heroTitle").innerHTML = "Find your next <em>helping hand.</em>";
+          $("#heroDescription").textContent = "Discover skilled local professionals, share what needs doing, and make a connection that feels right for you.";
+          $("#heroPrimaryLink").href = "#workers";
+          $("#heroPrimaryLink").innerHTML = "Find a worker <span aria-hidden=\"true\">↗</span>";
+          $("#heroSecondaryLink").href = "#request";
+          $("#heroSecondaryLink").textContent = "Post a job request";
+          $("#headerSwitchLink").href = "?page=worker";
+          $("#headerSwitchLink").textContent = "For workers";
+          $("#headerActionLink").href = "#request";
+          $("#headerActionLink").innerHTML = "Post a job <span class=\"icon-arrow\" aria-hidden=\"true\">↗</span>";
+          $("#navJobs").hidden = true;
+          $("#finalCtaTitle").textContent = "Your next helpful person is closer than you think.";
+          $("#finalPrimaryLink").href = "#workers";
+          $("#finalPrimaryLink").textContent = "Find a worker ↗";
+          $("#finalSecondaryLink").href = "?page=worker";
+          $("#finalSecondaryLink").textContent = "For local professionals";
+        } else if (worker) {
+          document.title = "For Workers — Fix Link";
+          $("#heroNoteText").textContent = "Your skills have a place here";
+          $("#heroTitle").innerHTML = "Make your <em>good work</em> easier to find.";
+          $("#heroDescription").textContent = "Create a profile, find local job requests, and introduce your craft to customers across Kosovo.";
+          $("#heroPrimaryLink").href = "#join";
+          $("#heroPrimaryLink").textContent = "Create your profile ↗";
+          $("#heroSecondaryLink").href = "#jobs";
+          $("#heroSecondaryLink").textContent = "Browse job requests";
+          $("#headerSwitchLink").href = "?page=customer";
+          $("#headerSwitchLink").textContent = "For customers";
+          $("#headerActionLink").href = "#join";
+          $("#headerActionLink").innerHTML = "Join as a worker <span class=\"icon-arrow\" aria-hidden=\"true\">↗</span>";
+          $("#navAbout").hidden = true;
+          $("#navWorkers").href = "#jobs";
+          $("#navWorkers").textContent = "Find requests";
+          $("#finalCtaTitle").textContent = "Your skills deserve to be seen. Start with a simple profile.";
+          $("#finalPrimaryLink").href = "#join";
+          $("#finalPrimaryLink").textContent = "Create a worker profile ↗";
+          $("#finalSecondaryLink").href = "#jobs";
+          $("#finalSecondaryLink").textContent = "Browse job requests";
+        } else {
+          $("#navWorkers").href = "#workers";
+          $("#navWorkers").textContent = "Find workers";
+          $("#headerSwitchLink").href = "?page=customer";
+          $("#headerSwitchLink").textContent = "For customers";
+          $("#headerActionLink").href = "?page=worker";
+          $("#headerActionLink").innerHTML = "Join as a worker <span class=\"icon-arrow\" aria-hidden=\"true\">↗</span>";
+        }
+        document.querySelectorAll(".page-link").forEach(link => {
+          const targetPage = link.id === "customerPageLink" ? "customer" : "worker";
+          if (targetPage === currentPage) link.setAttribute("aria-current", "page");
+        });
+      }
+      function addNotification(text) {
+        state.notifications.unshift({ text, time: "Just now · demo" });
+        state.notifications = state.notifications.slice(0, 8);
+        saveState();
+        renderNotifications();
+      }
+      function renderWorkers() {
+        const query = $("#workerSearch").value.trim().toLowerCase();
+        const service = $("#workerServiceFilter").value;
+        const city = $("#workerCityFilter").value;
+        const workers = state.workers.filter(worker =>
+          (!service || worker.service === service) &&
+          (!city || worker.city === city) &&
+          (!query || `${worker.name} ${worker.service} ${worker.city} ${worker.description}`.toLowerCase().includes(query))
+        );
+        $("#workerResults").textContent = `${workers.length} sample ${workers.length === 1 ? "profile" : "profiles"}`;
+        $("#workerCards").innerHTML = workers.length ? workers.map(worker => `
+          <article class="worker-card">
+            <div class="worker-card-photo"><img src="${escapeHTML(worker.photo || photos.builder)}" alt="Demo profile photo for ${escapeHTML(worker.name)}" loading="lazy"><span class="sample-tag">DEMO PROFILE</span></div>
+            <div class="worker-card-body"><div class="worker-card-top"><div><h3>${escapeHTML(worker.name)}</h3><p class="worker-trade">${escapeHTML(worker.service)}</p></div></div>
+              <p class="worker-city">⌖ ${escapeHTML(worker.city)} · ${escapeHTML(worker.experience || "Experience not specified")}</p><p class="worker-bio">${escapeHTML(worker.description)}</p>
+              <div class="worker-card-actions"><button class="btn small contact-worker" type="button" data-name="${escapeHTML(worker.name)}">Message in demo inbox ↗</button><a class="btn outline small" href="#jobs" data-worker-service="${escapeHTML(worker.service)}">See matching jobs</a></div>
+            </div>
+          </article>`).join("") : `<div class="empty-state">No matching demo profiles yet. Try another service or city, or create a demo profile below.</div>`;
+        $("#workerCards").querySelectorAll(".contact-worker").forEach(button => button.addEventListener("click", () => openConversation(button.dataset.name)));
+        $("#workerCards").querySelectorAll("[data-worker-service]").forEach(link => link.addEventListener("click", () => {
+          $("#jobServiceFilter").value = link.dataset.workerService;
+          renderJobs();
+        }));
+      }
+      function renderJobs() {
+        const service = $("#jobServiceFilter").value;
+        const city = $("#jobCityFilter").value;
+        const jobs = state.jobs.filter(job => (!service || job.service === service) && (!city || job.city === city));
+        $("#jobResults").textContent = `${jobs.length} demo ${jobs.length === 1 ? "request" : "requests"}`;
+        $("#jobCards").innerHTML = jobs.length ? jobs.map(job => `
+          <article class="job-card"><div class="job-card-top"><div><h3>${escapeHTML(job.title)}</h3><div class="job-meta"><span>${escapeHTML(job.service)}</span><span>⌖ ${escapeHTML(job.city)}</span><span>${escapeHTML(job.timing || "Flexible")}</span></div></div><span class="sample-tag">DEMO REQUEST</span></div>
+            <p>${escapeHTML(job.description)}</p><button class="btn interest-button" type="button" data-job="${escapeHTML(job.id)}">Express interest ↗</button>
+          </article>`).join("") : `<div class="empty-state">No demo requests match those filters yet. Try another city or service.</div>`;
+        $("#jobCards").querySelectorAll(".interest-button").forEach(button => button.addEventListener("click", () => {
+          const job = state.jobs.find(item => item.id === button.dataset.job);
+          if (!job) return;
+          const name = job.name === "Demo customer" ? "Customer · " + job.city : job.name;
+          openConversation(name);
+          addNotification(`You expressed interest in “${job.title}” · demo only.`);
+          $("#messages").scrollIntoView({ behavior: "smooth" });
+          showToast("Demo interest saved. Start a message in your local inbox.");
+        }));
+      }
+      function renderNotifications() {
+        $("#notificationList").innerHTML = state.notifications.map(item => `<div class="notification"><span class="notification-dot" aria-hidden="true"></span><p>${escapeHTML(item.text)}<small>${escapeHTML(item.time)}</small></p></div>`).join("");
+      }
+      function renderChat() {
+        const names = Object.keys(state.conversations);
+        if (!names.includes(state.activeConversation)) state.activeConversation = names[0] || "Fix Link guide";
+        $("#conversationList").innerHTML = names.map(name => `<button class="conversation-button${name === state.activeConversation ? " active" : ""}" type="button" data-conversation="${escapeHTML(name)}">${escapeHTML(name)}</button>`).join("");
+        $("#conversationList").querySelectorAll(".conversation-button").forEach(button => button.addEventListener("click", () => {
+          state.activeConversation = button.dataset.conversation;
+          saveState();
+          renderChat();
+        }));
+        const messages = state.conversations[state.activeConversation] || [];
+        $("#chatMessages").innerHTML = messages.map(message => `<div class="chat-bubble${message.mine ? " mine" : ""}">${escapeHTML(message.text)}</div>`).join("");
+        $("#chatMessages").scrollTop = $("#chatMessages").scrollHeight;
+      }
+      function openConversation(name) {
+        if (!state.conversations[name]) {
+          state.conversations[name] = [{ text: `This is a demo conversation with ${name}. Messages stay in this browser and are not delivered to a real person.`, mine: false }];
+          addNotification(`A local demo conversation with ${name} is ready.`);
+        }
+        state.activeConversation = name;
+        saveState();
+        renderChat();
+        $("#messages").scrollIntoView({ behavior: "smooth" });
+      }
+      function showSuccess(element, message) {
+        element.textContent = message;
+        element.classList.add("visible");
+      }
+      $("#jobForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const job = {
+          id: `job-${Date.now()}`, title: data.get("title").trim(), service: data.get("service"),
+          city: data.get("city"), description: data.get("description").trim(),
+          timing: data.get("timing") || "Flexible", name: data.get("name").trim()
+        };
+        state.jobs.unshift(job);
+        saveState();
+        renderJobs();
+        addNotification(`Your demo job request “${job.title}” was added to this browser.`);
+        form.reset();
+        showSuccess($("#jobSuccess"), "Your demo request was added to the local job board. It is saved in this browser only and is not shared with real workers.");
+        showToast("Demo request added to the job board.");
+        $("#jobs").scrollIntoView({ behavior: "smooth" });
+      });
+      $("#workerForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const worker = {
+          id: `worker-${Date.now()}`, name: data.get("name").trim(), service: data.get("service"),
+          city: data.get("city"), experience: data.get("experience"),
+          description: data.get("description").trim(), photo: photos.builder
+        };
+        state.workers.unshift(worker);
+        saveState();
+        renderWorkers();
+        addNotification(`Your demo profile for ${worker.service} in ${worker.city} is ready.`);
+        form.reset();
+        showSuccess($("#workerSuccess"), "Your demo profile is ready. It is saved in this browser only and is not public.");
+        showToast("Demo profile added to this browser.");
+        $("#workers").scrollIntoView({ behavior: "smooth" });
+      });
+      $("#chatForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const input = $("#chatInput");
+        const text = input.value.trim();
+        if (!text) return;
+        state.conversations[state.activeConversation].push({ text, mine: true });
+        saveState();
+        renderChat();
+        input.value = "";
+      });
+      ["workerSearch", "workerServiceFilter", "workerCityFilter"].forEach(id => $(`#${id}`).addEventListener(id === "workerSearch" ? "input" : "change", renderWorkers));
+      ["jobServiceFilter", "jobCityFilter"].forEach(id => $(`#${id}`).addEventListener("change", renderJobs));
+      document.querySelectorAll("[data-service]").forEach(link => link.addEventListener("click", event => {
+        const service = link.dataset.service;
+        if (currentPage === "worker") {
+          event.preventDefault();
+          $("#jobServiceFilter").value = service === "Other" ? "" : service;
+          renderJobs();
+          $("#jobs").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        $("#workerServiceFilter").value = service === "Other" ? "" : service;
+        $("#workerSearch").value = "";
+        renderWorkers();
+      }));
+      document.querySelectorAll(".audience-tab").forEach(tab => tab.addEventListener("click", () => {
+        const worker = tab.dataset.audience === "worker";
+        document.querySelectorAll(".audience-tab").forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        $("#audiencePanel").setAttribute("aria-labelledby", worker ? "workerTab" : "customerTab");
+        $("#audienceTitle").textContent = worker ? "Your skills can make somebody's day." : "Your next helpful person is closer than you think.";
+        $("#audienceDescription").textContent = worker ? "Create a profile that shares your craft, browse requests, and start a local demo conversation." : "Search profiles by service and city, or post a request and tell local professionals what you need.";
+        $("#audienceLink").href = worker ? "#join" : "#workers";
+        $("#audienceLink").textContent = worker ? "Create your worker profile ↗" : "Explore local workers ↗";
+      }));
+      const menuToggle = $("#menuToggle");
+      menuToggle.addEventListener("click", () => {
+        const open = menuToggle.getAttribute("aria-expanded") !== "true";
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        menuToggle.textContent = open ? "×" : "☰";
+        $("#primaryNav").classList.toggle("open", open);
+      });
+      $("#primaryNav").querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        $("#primaryNav").classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      }));
+      const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      }), { threshold: .12 }) : null;
+      document.querySelectorAll(".reveal").forEach(element => observer ? observer.observe(element) : element.classList.add("in-view"));
+      $("#year").textContent = new Date().getFullYear();
+      configurePage();
+      renderWorkers();
+      renderJobs();
+      renderNotifications();
+      renderChat();
+    })();
+  </script>
+</body>
+</html>
